@@ -1,5 +1,3 @@
-# Why GitBack doesn’t encrypt your backups
-
 GitBack does not encrypt its mirrors or its snapshots. This is a deliberate decision, and this page explains the reasons.
 
 ## What GitBack is for
@@ -37,7 +35,7 @@ For anything that leaves the machine, the choice is yours, and GitBack does not 
 
 A token is a bearer credential: whoever presents it is authenticated, so it has to exist in plain form at the moment `git` and the API client use it. Encrypting it on disk helps only if the key that decrypts it is somewhere an attacker cannot reach. A job that runs unattended needs that key without a human, so the key ends up next to the ciphertext, and the result is no safer than a file readable only by its owner, with more parts to break. GitBack stores a saved token owner-only (mode `0600`) in the state directory, and passes it to `git` through the environment of the `git` process, never in a URL or on a command line.
 
-The controls that actually limit a token are its scope and its lifetime, and both are set on GitHub’s side: a fine-grained token with read-only access to Contents and Metadata, an expiry date, and revocation when you are done with it. A leaked read-only token can read the same repositories GitBack reads, and nothing more.
+The controls that actually limit a token are its scope and its lifetime, and both are set on GitHub's side: a fine-grained token with read-only access to Contents and Metadata, an expiry date, and revocation when you are done with it. A leaked read-only token can read the same repositories GitBack reads, and nothing more.
 
 If you want the token encrypted at rest anyway, GitBack reads `GITBACK_TOKEN` from the environment, and the variable takes precedence over the saved file. With `gitback init --use-env-token` the token is never written to disk, so any secret store can supply it when the job starts. On a desktop, `secret-tool` (the libsecret command line, backed by GNOME Keyring or KWallet) is a good example:
 
@@ -45,7 +43,7 @@ If you want the token encrypted at rest anyway, GitBack reads `GITBACK_TOKEN` fr
 GITBACK_TOKEN=$(secret-tool lookup service gitback) gitback run
 ```
 
-`pass`, a password manager’s command line, or `systemd-creds` for a service follow the same pattern. The trade-off is the one above, moved one step: the store has to be unlocked when the job runs. A keyring tied to your login session usually is not unlocked for a timer that fires while nobody is logged in, so choose the store by how unattended the job needs to be.
+`pass`, a password manager's command line, or `systemd-creds` for a service follow the same pattern. The trade-off is the one above, moved one step: the store has to be unlocked when the job runs. A keyring tied to your login session usually is not unlocked for a timer that fires while nobody is logged in, so choose the store by how unattended the job needs to be.
 
 ## Why GitBack stays plain
 
