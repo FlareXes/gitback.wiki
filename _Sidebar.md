@@ -1,7 +1,10 @@
-**Start here**
-- [[Home]]
+**[[Home]]**
 
 **Design decisions**
-- [[Why GitBack does not encrypt your backups|Why-GitBack-does-not-encrypt-your-backups]]
-- [[Why GitBack has no native cloud upload|Why-GitBack-has-no-native-cloud-upload]]
-- [[Why GitBack has no hooks or plugins yet|Why-GitBack-has-no-hooks-or-plugins-yet]]
+- [[Encryption|Why-GitBack-does-not-encrypt-your-backups]]
+- [[Cloud upload|Why-GitBack-has-no-native-cloud-upload]]
+- [[Hooks and plugins|Why-GitBack-has-no-hooks-or-plugins-yet]]
+
+**Links**
+- [README](https://github.com/FlareXes/gitback#readme)
+- [DeepWiki](https://deepwiki.com/FlareXes/gitback)
