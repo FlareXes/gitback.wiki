@@ -1,5 +1,8 @@
 **[[Home]]**
 
+**Getting started**
+  - [[Unattended Setup|Unattended-Setup]]
+
 **Design decisions**
 - [[Encryption|Why-GitBack-does-not-encrypt-your-backups]]
 - [[Cloud upload|Why-GitBack-has-no-native-cloud-upload]]
